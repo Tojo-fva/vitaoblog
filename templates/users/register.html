@@ -1,0 +1,24 @@
+{% extends '../base/default.html' %}
+{% block head %}
+    <title>registration form</title>
+{% endblock %}
+{% block content %}
+    <div class="container">
+        <div class="col-sm-4 col-sm-offset-4">
+            <h1>S'inscrire</h1>
+            <hr>
+            <form  method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="btn btn-primary">S'inscrire</button>
+                &nbsp;ou &nbsp; 
+                <a href="/auth/login">S'inscrire</a>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+{% endblock %}

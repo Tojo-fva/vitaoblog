@@ -1,0 +1,175 @@
+{% extends '../base/default.html' %}
+{% block head %}
+    <title>Accueil</title>
+    <style>
+        .well{
+
+            box-shadow:0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        }
+        ul.categories {
+            list-style-type:none;
+            margin:0;
+            padding:0;
+            
+            
+        }
+        ul.categories li h3{
+            margin:0;
+            padding:20px;
+            border:1px solid #dbdbdb;
+            cursor:pointer;
+            transition:0.6s ease;
+        }
+        ul.categories li h3:hover{
+            background-color: #dddbdb;
+        }
+        /* ul.categories li h3::after{
+            content:"\002B";
+            float:right;
+            margin-left:5px;
+        } */
+     
+        ul.categories li p{
+            display:none;
+            border-bottom: 1px solid #dbdbdb;
+        
+            margin:0;
+          
+        }
+        ul.categories li p a{
+            padding: 12px 20px; 
+            
+            display: block;
+            text-decoration:none;
+            color:#555;
+           color:teal;
+           
+            
+        }
+         ul.categories li p:hover a{
+           color:teal;
+            background-color: rgb(238, 237, 237);
+        } 
+        li.active{
+            background-color: rgb(8, 75, 75);
+        }
+        li.active h3 {
+            color: #fff;
+        }
+
+        /* ul.categories li.active h3::after{
+            content:"\2212";
+            float:right;
+            margin-left:5px;
+        }
+       */
+       
+    </style>
+{% endblock %}
+{% block content %}
+<div class="jumbotron text-center">
+    <h1>Vitao ny asan'ny fahamarinana</h1>
+    <div class="title">
+        fandaharana arahinao isakin'ny 7h30 hariva ao amin'ny 94.2Fm  
+    </div>
+</div>
+
+    <div class="container" style="margin-top:18px;">
+        <div class="col-sm-8">
+            {% if user.is_authenticated %}
+                <div class="row">
+                    <div class="col-sm-12" style="margin-bottom:10px;">
+                        <div class="col-xs-5"><hr style="border:1px solid #d6c9c9;"></div>
+                <div class="col-xs-2 text-center" style="margin-top:6px;padding:0;" ><a href="/add/" class="btn btn-default" style="display:inline-block;width:120px;color:teal; border:1px solid teal;" >Ajouter </a></div>
+                        <div class="col-xs-5"><hr style="border:1px solid #d6c9c9;"></div>
+                    </div>
+
+                </div>
+            {% endif %}
+
+            {% for post in posts %}
+
+            <div class="row">
+                
+                <div class="col-sm-12 well">
+                    <h2>{{ post.titre }}</h2>
+                    
+                    <div class="section">
+
+                        <div class="row">
+                            <div class="col-sm-4"> <p><em>{{ post.creation }}</em></p></div>
+                           {% if user.is_authenticated %}
+                           <div class="col-sm-8" >
+                               <div class="pull-right">
+                               <a href="#" class="btn btn-default">Modifier</a> 
+                               <form action="/delete/" method="post" style="display:inline;">
+                                   {% csrf_token %}
+                                   <input type="hidden" name="id" value="{{ post.id }}">
+                                   <button type="submit" class="btn btn-danger" style="background-color:rgb(8, 75, 75);border:1px solid rgb(8, 75, 75);">Supprimer</button>
+                               </form> 
+                           </div></div>
+                                 
+                               
+                                  
+                           {% endif %}
+                        </div>
+                    </div>
+                   
+                   
+                    
+                    <p >{{ post.contenu|truncatewords:150 }}...</p>  
+                    
+                    <p><a href="/show/{{ post.id }}">Voir la suite</a></p>
+                    <span class="pull-right label label-primary" >{{ post.user.username }}</span>
+                    
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <ul class="col-sm-4  ">
+           <ul class="categories well">
+               {% for category in categories %}
+               <li>
+                   
+                   <h3 class="notCol">{{ category.titre }} <span class="pull-right badge">{{ category.count }}</span></h3>    
+                   {% for elem in category.posts %}
+                   <p class="content">
+                        <a href="/show/{{ elem.id }}">{{elem.titre}}</a>
+                    </p>
+                    {% endfor %}
+                </li>
+                {% endfor %}
+               <!-- <li>
+                   <h3>Section 2</h3>
+                    <p class="content">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptas voluptatem nam natus debitis, suscipit deleniti dolor, eligendi dolorum quis qui, tenetur amet vero fugiat sit. Repellendus sit quasi cumque ratione?
+                    </p>
+               </li>
+               <li>
+                   <h3>Section 3</h3>
+                    <p class="content">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptas voluptatem nam natus debitis, suscipit deleniti dolor, eligendi dolorum quis qui, tenetur amet vero fugiat sit. Repellendus sit quasi cumque ratione?
+                    </p>
+               </li> -->
+           </ul>
+    
+
+        </div>
+
+    </div>
+
+{% endblock %}
+{% block script %}
+<script>
+    $(function(){
+        $("ul.categories li").click(function(){
+            var li = $(this);
+            li.toggleClass('active');
+            $(this).children('p').css('background-color',"white").slideToggle(function(){
+            });
+            
+        });
+    });
+</script>
+{% endblock %}
+

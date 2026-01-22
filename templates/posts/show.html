@@ -1,0 +1,44 @@
+{% extends '../base/default.html' %}
+{% block head %}
+    <title>article n°{{ post.id }}</title>
+    <style>
+        body{
+            background-color: royalblue;
+        }
+        h1{
+         color:red;
+        }
+        p{
+            text-indent:12%;
+        }
+        h3 {
+            color: teal;
+            text-indent:5%;
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="container">
+        <div class="col-sm-8 col-sm-offset-2 well">
+            <div class="row">
+
+                <h1 class="text-center">{{ post.titre }}</h1>
+                <p><em>{{ post.creation }}</em></p>
+                <p>{{ post.contenu }}</p>
+              <span class="pull-right label label-warning" >{{ post.user.username }}</span>
+                
+            </div>
+                <hr style="border:1px solid rgb(212, 212, 212);width:50%;">
+                {% for elem in custom %}
+                <div class="row">
+                    <h3>{{ elem.questions }}</h3>
+                    <p>{{ elem.answers }}</p>
+                </div>            
+                {% endfor %}
+                </div>
+            </div>
+           
+    
+
+
+{% endblock %}

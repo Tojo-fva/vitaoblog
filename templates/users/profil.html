@@ -1,0 +1,86 @@
+{% extends '../base/default.html' %}
+{% block head %}
+    <title>Login form</title>
+{% endblock %}
+{% block content %}
+    <div class="container-fluid" >
+        <div class="row"> 
+            <div class="col-sm-3 down" style="transition:0.6s ease;background-color: #fff; position:fixed;height:100%;overflow:hidden;">
+                <div class="row" >
+                    <div class="col-sm-12 " >
+                        <img src="{{ MEDIA_URL }}{{ user.profile.avatar }}" class="img-rounded" alt="not found"  width="40%">
+                       
+                    </div> 
+                    <div class="caption" style="text-indent:3%;padding-top:20px;">
+                        
+                            <h1>{{ user.username }}</h1>
+                            <p><em>{{ user.profile.description }}</em></p>
+                            <div class="list-group">
+                                <a href="#" class="list-group-item" style="background-color: rgb(8, 75, 75);color:#fff;">Mes articles <span class="badge">10</span></a>
+                                <a href="#" class="list-group-item">Mon profile</a>
+
+                            </div>
+
+          
+        
+                    </div>
+        
+                </div>
+        
+                
+        
+                </div>
+      
+     <div class="col-sm-9 col-sm-offset-3" style="padding:0 50px;" >
+        <div class="row jumbotron text-left">
+            <legend>Mon profiles</legend>
+
+        </div>
+        <hr style="border: 1px solid #aaa;">
+        <div class="row" >
+        {% for post in posts %}
+
+            
+            <div class="col-sm-4 well" style=" margin:5px;">
+                <h2>{{ post.titre }}</h2>
+                <p><em>{{ post.creation }}</em></p>
+               
+                <p style="position: relative;">{{ post.contenu|truncatewords:8 }}...</p>  
+                <div class="pull-right" style="position:absolute;top:8px;right:16px;">
+                    <a href="#" class="btn btn-default">Modifier</a> 
+                    <form action="/delete/" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ post.id }}">
+                        <button type="submit" class="btn btn-danger" style="background-color:rgb(8, 75, 75);border:1px solid rgb(8, 75, 75);">Supprimer</button>
+                    </form> 
+                </div>
+                <p><a href="/show/{{ post.id }}">Voir la suite</a></p>
+                <span class="pull-right label label-primary" >{{ post.user.username }}</span>
+                
+            </div>
+            {% endfor %}
+        </div>
+     </div>
+ 
+    </div>
+
+    </div>
+
+{% endblock %}
+{% block script %}
+    <script>
+        $(function(){
+            $('.down').each(function(){
+                var elem = $(this);
+                $(window).scroll(function(){
+                    if(scrollY()>20){
+                        elem.css('top','60px')
+                    }else{
+                        elem.css('top','0');
+
+                    }
+                })
+            });
+        });
+    </script>
+{% endblock %}
